@@ -32,9 +32,9 @@ ln_create_invoice() {
   local msatoshi=$(echo "${request}" | jq -r ".msatoshi")
   trace "[ln_create_invoice] msatoshi=${msatoshi}"
   if [ "${msatoshi}" = "null" ]; then
-    cln_args='msatoshi="any"'
+    cln_args='amount_msat="any"'
   else
-    cln_args="msatoshi=${msatoshi}"
+    cln_args="amount_msat=${msatoshi}"
   fi
   local label=$(echo "${request}" | jq -r ".label")
   trace "[ln_create_invoice] label=${label}"
